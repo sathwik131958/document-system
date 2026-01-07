@@ -1,5 +1,7 @@
 import React, { useState, useEffect, createContext, useContext } from 'react';
 import { FileText, Upload, Download, Shield, User, LogOut, Search, Trash2, CheckCircle, XCircle, Users, BookOpen } from 'lucide-react';
+import EnhancedReCaptcha, { useRecaptcha } from './components/EnhancedReCaptcha';
+import { API_CONFIG } from './config/api';
 
 // Inline styles
 const styles = {
@@ -104,18 +106,24 @@ const api = {
     }
   },
 
-  login: (username, password) => {
+  login: (username, password, recaptchaToken) => {
     const formData = new FormData();
     formData.append('username', username);
     formData.append('password', password);
+    if (recaptchaToken) {
+      formData.append('recaptchaToken', recaptchaToken);
+    }
     return api.request('/auth/login', { method: 'POST', headers: {}, body: formData });
   },
 
-  register: (username, password, role) => {
+  register: (username, password, role, recaptchaToken) => {
     const formData = new FormData();
     formData.append('username', username);
     formData.append('password', password);
     formData.append('role', role);
+    if (recaptchaToken) {
+      formData.append('recaptchaToken', recaptchaToken);
+    }
     return api.request('/auth/register', { method: 'POST', headers: {}, body: formData });
   },
 
@@ -158,9 +166,9 @@ const AuthProvider = ({ children }) => {
     }
   };
 
-  const login = async (username, password) => {
+  const login = async (username, password, recaptchaToken) => {
     try {
-      const response = await api.login(username, password);
+      const response = await api.login(username, password, recaptchaToken);
       if (response.success) {
         setUser({ id: response.userId, username: response.username, role: response.role });
         return { success: true };
@@ -181,9 +189,9 @@ const AuthProvider = ({ children }) => {
     }
   };
 
-  const register = async (username, password, role) => {
+  const register = async (username, password, role, recaptchaToken) => {
     try {
-      const response = await api.register(username, password, role);
+      const response = await api.register(username, password, role, recaptchaToken);
       return response.success ? { success: true, message: response.message } : { success: false, message: response.message };
     } catch (error) {
       return { success: false, message: 'Registration failed. Please try again.' };
@@ -200,13 +208,22 @@ const LoginPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [showRegister, setShowRegister] = useState(false);
+  const recaptcha = useRecaptcha();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!recaptcha.isValid) {
+      setError('Please complete the reCAPTCHA verification.');
+      return;
+    }
     setLoading(true);
     setError('');
-    const result = await login(formData.username, formData.password);
-    if (!result.success) setError(result.message);
+    const result = await login(formData.username, formData.password, recaptcha.value);
+    if (!result.success) {
+      setError(result.message);
+      // Reset reCAPTCHA on failed login
+      recaptcha.reset();
+    }
     setLoading(false);
   };
 
@@ -222,7 +239,15 @@ const LoginPage = () => {
         </div>
 
         {!showRegister ? (
-          <LoginForm formData={formData} setFormData={setFormData} handleSubmit={handleSubmit} loading={loading} error={error} setShowRegister={setShowRegister} />
+          <LoginForm 
+            formData={formData} 
+            setFormData={setFormData} 
+            handleSubmit={handleSubmit} 
+            loading={loading} 
+            error={error} 
+            setShowRegister={setShowRegister} 
+            recaptcha={recaptcha}
+          />
         ) : (
           <RegisterForm setShowRegister={setShowRegister} />
         )}
@@ -231,7 +256,7 @@ const LoginPage = () => {
   );
 };
 
-const LoginForm = ({ formData, setFormData, handleSubmit, loading, error, setShowRegister }) => (
+const LoginForm = ({ formData, setFormData, handleSubmit, loading, error, setShowRegister, recaptcha }) => (
   <form onSubmit={handleSubmit}>
     <div style={{ marginBottom: '1rem' }}>
       <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#374151', marginBottom: '0.5rem' }}>Username</label>
@@ -243,9 +268,20 @@ const LoginForm = ({ formData, setFormData, handleSubmit, loading, error, setSho
       <input type="password" value={formData.password} onChange={(e) => setFormData({ ...formData, password: e.target.value })} style={styles.input} placeholder="Enter your password" required />
     </div>
 
+    <div style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'center' }}>
+      <EnhancedReCaptcha
+        ref={recaptcha.recaptchaRef}
+        onChange={recaptcha.handleChange}
+        onExpired={recaptcha.handleExpired}
+        theme="light"
+        size="normal"
+        challengeType="text"
+      />
+    </div>
+
     {error && <div style={{ backgroundColor: '#fee2e2', border: '1px solid #fca5a5', color: '#991b1b', padding: '0.75rem', borderRadius: '8px', marginBottom: '1rem', fontSize: '14px' }}>{error}</div>}
 
-    <button type="submit" disabled={loading} style={{ ...styles.button, ...styles.buttonPrimary, width: '100%', marginBottom: '1rem' }}>
+    <button type="submit" disabled={loading || !recaptcha.isValid} style={{ ...styles.button, ...styles.buttonPrimary, width: '100%', marginBottom: '1rem', opacity: (!recaptcha.isValid || loading) ? 0.6 : 1 }}>
       {loading ? 'Signing in...' : 'Sign In'}
     </button>
 
@@ -264,13 +300,18 @@ const RegisterForm = ({ setShowRegister }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const recaptcha = useRecaptcha();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!recaptcha.isValid) {
+      setError('Please complete the reCAPTCHA verification.');
+      return;
+    }
     setLoading(true);
     setError('');
     setSuccess('');
-    const result = await register(formData.username, formData.password, formData.role);
+    const result = await register(formData.username, formData.password, formData.role, recaptcha.value);
     if (result.success) {
       setSuccess(result.message);
       setTimeout(() => setShowRegister(false), 2000);
@@ -278,6 +319,8 @@ const RegisterForm = ({ setShowRegister }) => {
       setError(result.message);
     }
     setLoading(false);
+    // Reset reCAPTCHA
+    recaptcha.reset();
   };
 
   return (
@@ -292,10 +335,21 @@ const RegisterForm = ({ setShowRegister }) => {
         <input type="password" value={formData.password} onChange={(e) => setFormData({ ...formData, password: e.target.value })} style={styles.input} placeholder="Choose a password" required />
       </div>
 
+      <div style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'center' }}>
+        <EnhancedReCaptcha
+          ref={recaptcha.recaptchaRef}
+          onChange={recaptcha.handleChange}
+          onExpired={recaptcha.handleExpired}
+          theme="light"
+          size="normal"
+          challengeType="image"
+        />
+      </div>
+
       {error && <div style={{ backgroundColor: '#fee2e2', border: '1px solid #fca5a5', color: '#991b1b', padding: '0.75rem', borderRadius: '8px', marginBottom: '1rem', fontSize: '14px' }}>{error}</div>}
       {success && <div style={{ backgroundColor: '#d1fae5', border: '1px solid #6ee7b7', color: '#065f46', padding: '0.75rem', borderRadius: '8px', marginBottom: '1rem', fontSize: '14px' }}>{success}</div>}
 
-      <button type="submit" disabled={loading} style={{ ...styles.button, backgroundColor: '#059669', color: 'white', width: '100%', marginBottom: '1rem' }}>
+      <button type="submit" disabled={loading || !recaptcha.isValid} style={{ ...styles.button, backgroundColor: '#059669', color: 'white', width: '100%', marginBottom: '1rem', opacity: (!recaptcha.isValid || loading) ? 0.6 : 1 }}>
         {loading ? 'Creating account...' : 'Create Account'}
       </button>
 
