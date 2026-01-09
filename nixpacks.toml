@@ -1,0 +1,8 @@
+[phases.setup]
+nixPkgs = { jdk = "17", maven = "3.9" }
+
+[phases.install]
+cmds = ["mvn clean package -DskipTests -Dmaven.test.skip=true"]
+
+[start]
+cmd = "java -jar target/*.jar"
