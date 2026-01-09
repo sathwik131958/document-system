@@ -24,4 +24,4 @@ EXPOSE 8080
 RUN mkdir -p /tmp/uploads && chmod 777 /tmp/uploads
 
 # Run the application
-CMD ["java", "-jar", "target/*.jar"]
+CMD ["sh", "-c", "java -Dserver.port=${PORT:-8080} -jar target/document-system-*.jar"]
