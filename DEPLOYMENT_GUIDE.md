@@ -38,7 +38,7 @@ DATABASE_PASSWORD=auto-generated-password
 
 # Application
 PORT=8080
-FRONTEND_URL=https://your-app.vercel.app
+FRONTEND_URL=https://document-system-theta.vercel.app
 RECAPTCHA_SECRET_KEY=6LfCdjksAAAAANEpz3dMfIcRUWZGBP71ywCpeSOj
 FILE_UPLOAD_DIR=/tmp/uploads
 
@@ -74,14 +74,14 @@ BLOCKCHAIN_PRIVATE_KEY=
 In Vercel dashboard → **Settings** → **Environment Variables**:
 
 ```bash
-REACT_APP_API_URL = https://your-railway-app.railway.app/api
+REACT_APP_API_URL = https://document-system-production.up.railway.app/api
 ```
 
 ### 2.3 Deploy
 
 1. Click **"Deploy"**
 2. Vercel will build and deploy your React app
-3. **Copy the Vercel URL** (e.g., `https://your-app.vercel.app`)
+3. **Copy the Vercel URL** (e.g., `https://document-system-theta.vercel.app`)
 
 ---
 
@@ -164,14 +164,14 @@ DATABASE_URL=mysql://...
 DATABASE_USERNAME=root
 DATABASE_PASSWORD=...
 PORT=8080
-FRONTEND_URL=https://your-app.vercel.app
+FRONTEND_URL=https://document-system-theta.vercel.app
 RECAPTCHA_SECRET_KEY=6LfCdjksAAAAANEpz3dMfIcRUWZGBP71ywCpeSOj
 FILE_UPLOAD_DIR=/tmp/uploads
 ```
 
 ### Vercel (Frontend)
 ```
-REACT_APP_API_URL=https://your-railway-app.railway.app/api
+REACT_APP_API_URL=https://document-system-production.up.railway.app/api
 ```
 
 ---
@@ -186,7 +186,7 @@ REACT_APP_API_URL=https://your-railway-app.railway.app/api
 ---
 
 **Your deployment URLs**:
-- Frontend: `https://your-app.vercel.app`
+- Frontend: `https://document-system-theta.vercel.app`
 - Backend: `https://your-app.railway.app`
 
 Update these in your environment variables once deployed!

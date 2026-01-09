@@ -32,7 +32,7 @@
    - Root Directory: `frontend`
    - Build Command: `npm run build`
    - Output Directory: `build`
-4. **Set Environment Variable**: `REACT_APP_API_URL=https://your-railway-app.railway.app/api`
+4. **Set Environment Variable**: `REACT_APP_API_URL=https://document-system-production.up.railway.app/api`
 5. **Deploy** → Copy Vercel URL
 
 ### 3. Final Configuration
@@ -43,8 +43,8 @@
 
 ## 🔗 Your URLs (Update After Deployment)
 
-- **Frontend**: https://your-app.vercel.app
-- **Backend**: https://your-railway-app.railway.app
+- **Frontend**: https://document-system-theta.vercel.app
+- **Backend**: https://document-system-production.up.railway.app
 - **Database**: Managed by Railway
 
 ## 🆘 If You Need Help

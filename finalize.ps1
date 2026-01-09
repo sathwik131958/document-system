@@ -3,8 +3,8 @@ param(
     [string]$FrontendUrl = $env:FRONTEND_URL
 )
 
-if (-not $BackendUrl) { $BackendUrl = "https://your-railway-app.up.railway.app" }
-if (-not $FrontendUrl) { $FrontendUrl = "https://your-app.vercel.app" }
+if (-not $BackendUrl) { $BackendUrl = "https://document-system-production.up.railway.app" }
+if (-not $FrontendUrl) { $FrontendUrl = "https://document-system-theta.vercel.app" }
 
 $ErrorActionPreference = "Stop"
 
@@ -14,8 +14,8 @@ Write-Host "1. Updating URLs..." -ForegroundColor Yellow
 $envFile = "frontend\.env.production"
 if (Test-Path $envFile) {
     $content = Get-Content $envFile -Raw
-    $content = $content -replace "https://your-railway-app.up.railway.app", $BackendUrl
-    $content = $content -replace "https://your-app.vercel.app", $FrontendUrl
+    $content = $content -replace "https://document-system-production.up.railway.app", $BackendUrl
+    $content = $content -replace "https://document-system-theta.vercel.app", $FrontendUrl
     Set-Content -Path $envFile -Value $content
 }
 

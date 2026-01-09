@@ -3,8 +3,8 @@ param(
     [string]$FrontendUrl = $env:FRONTEND_URL
 )
 
-if (-not $BackendUrl) { $BackendUrl = "https://your-railway-app.up.railway.app" }
-if (-not $FrontendUrl) { $FrontendUrl = "https://your-app.vercel.app" }
+if (-not $BackendUrl) { $BackendUrl = "https://document-system-production.up.railway.app" }
+if (-not $FrontendUrl) { $FrontendUrl = "https://document-system-theta.vercel.app" }
 
 $ErrorActionPreference = "Stop"
 

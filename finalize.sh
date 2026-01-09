@@ -1,14 +1,14 @@
 #!/bin/bash
 set -e
 
-BACKEND_URL=${BACKEND_URL:-"https://your-railway-app.up.railway.app"}
-FRONTEND_URL=${FRONTEND_URL:-"https://your-app.vercel.app"}
+BACKEND_URL=${BACKEND_URL:-"https://document-system-production.up.railway.app"}
+FRONTEND_URL=${FRONTEND_URL:-"https://document-system-theta.vercel.app"}
 
 echo "=== Finalizing Production Deployment ==="
 
 echo "1. Updating URLs..."
-sed -i.bak "s|https://your-railway-app.up.railway.app|$BACKEND_URL|g" frontend/.env.production
-sed -i.bak "s|https://your-app.vercel.app|$FRONTEND_URL|g" frontend/.env.production
+sed -i.bak "s|https://document-system-production.up.railway.app|$BACKEND_URL|g" frontend/.env.production
+sed -i.bak "s|https://document-system-theta.vercel.app|$FRONTEND_URL|g" frontend/.env.production
 rm -f frontend/.env.production.bak
 
 echo "2. Running smoke tests..."

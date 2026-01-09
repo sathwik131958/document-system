@@ -19,7 +19,7 @@ git push origin main
 ```
 DATABASE_URL=mysql://... (auto from MySQL service)
 PORT=8080 (auto-set)
-FRONTEND_URL=https://your-app.vercel.app
+FRONTEND_URL=https://document-system-theta.vercel.app
 RECAPTCHA_SECRET_KEY=your-secret-key
 FILE_UPLOAD_DIR=/tmp/uploads
 BLOCKCHAIN_RPC_URL=https://rpc.sepolia.org
@@ -28,7 +28,7 @@ BLOCKCHAIN_CHAIN_ID=11155111
 
 **Verify Backend:**
 ```bash
-curl https://your-railway-app.up.railway.app/api/health
+curl https://document-system-production.up.railway.app/api/health
 ```
 
 ## Vercel Frontend
@@ -46,12 +46,12 @@ git push origin main
 
 **Vercel Environment Variables:**
 ```
-REACT_APP_API_URL=https://your-railway-app.up.railway.app/api
+REACT_APP_API_URL=https://document-system-production.up.railway.app/api
 ```
 
 **Verify Frontend:**
 ```bash
-curl https://your-app.vercel.app
+curl https://document-system-theta.vercel.app
 ```
 
 ## Sepolia Blockchain

@@ -29,8 +29,8 @@ Set-Location ..
 Write-Host "=== Updating Configs ===" -ForegroundColor Yellow
 if (Test-Path "frontend\.env.production") {
     $content = Get-Content "frontend\.env.production" -Raw
-    $content = $content -replace "https://your-railway-app.up.railway.app", "https://$railwayUrl"
-    $content = $content -replace "https://your-app.vercel.app", "https://$vercelUrl"
+    $content = $content -replace "https://document-system-production.up.railway.app", "https://$railwayUrl"
+    $content = $content -replace "https://document-system-theta.vercel.app", "https://$vercelUrl"
     Set-Content -Path "frontend\.env.production" -Value $content
 }
 

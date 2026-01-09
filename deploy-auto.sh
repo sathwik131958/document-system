@@ -24,8 +24,8 @@ cd ..
 
 echo "=== Updating Configs ==="
 if [ -f "frontend/.env.production" ]; then
-    sed -i.bak "s|https://your-railway-app.up.railway.app|https://$RAILWAY_URL|g" frontend/.env.production
-    sed -i.bak "s|https://your-app.vercel.app|https://$VERCEL_URL|g" frontend/.env.production
+    sed -i.bak "s|https://document-system-production.up.railway.app|https://$RAILWAY_URL|g" frontend/.env.production
+    sed -i.bak "s|https://document-system-theta.vercel.app|https://$VERCEL_URL|g" frontend/.env.production
     rm -f frontend/.env.production.bak
 fi
 

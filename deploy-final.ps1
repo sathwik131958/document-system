@@ -1,5 +1,5 @@
-$BackendUrl = if ($env:BACKEND_URL) { $env:BACKEND_URL } else { "https://your-railway-app.up.railway.app" }
-$FrontendUrl = if ($env:FRONTEND_URL) { $env:FRONTEND_URL } else { "https://your-app.vercel.app" }
+$BackendUrl = if ($env:BACKEND_URL) { $env:BACKEND_URL } else { "https://document-system-production.up.railway.app" }
+$FrontendUrl = if ($env:FRONTEND_URL) { $env:FRONTEND_URL } else { "https://document-system-theta.vercel.app" }
 
 $ErrorActionPreference = "Stop"
 
@@ -8,8 +8,8 @@ Write-Host "=== Finalizing Production Deployment ===" -ForegroundColor Cyan
 if (Test-Path "frontend\.env.production") {
     Write-Host "1. Updating .env.production..." -ForegroundColor Yellow
     $content = Get-Content "frontend\.env.production" -Raw
-    $content = $content -replace "https://your-railway-app.up.railway.app", $BackendUrl
-    $content = $content -replace "https://your-app.vercel.app", $FrontendUrl
+    $content = $content -replace "https://document-system-production.up.railway.app", $BackendUrl
+    $content = $content -replace "https://document-system-theta.vercel.app", $FrontendUrl
     Set-Content -Path "frontend\.env.production" -Value $content
 }
 

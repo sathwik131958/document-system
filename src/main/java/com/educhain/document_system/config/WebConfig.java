@@ -33,6 +33,7 @@ public class WebConfig implements WebMvcConfigurer {
         if (frontendUrl != null && !frontendUrl.isEmpty()) {
             config.addAllowedOrigin(frontendUrl);
         }
+        config.addAllowedOrigin("https://document-system-theta.vercel.app");
         config.addAllowedOrigin("http://localhost:3000");
         config.addAllowedOrigin("http://localhost:3001");
         config.addAllowedOriginPattern("https://*.vercel.app");

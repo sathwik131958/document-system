@@ -1,15 +1,15 @@
 #!/bin/bash
 set -e
 
-export BACKEND_URL=${BACKEND_URL:-"https://your-railway-app.up.railway.app"}
-export FRONTEND_URL=${FRONTEND_URL:-"https://your-app.vercel.app"}
+export BACKEND_URL=${BACKEND_URL:-"https://document-system-production.up.railway.app"}
+export FRONTEND_URL=${FRONTEND_URL:-"https://document-system-theta.vercel.app"}
 
 echo "=== Finalizing Production Deployment ==="
 
 if [ -f "frontend/.env.production" ]; then
     echo "1. Updating .env.production..."
-    sed -i.bak "s|https://your-railway-app.up.railway.app|$BACKEND_URL|g" frontend/.env.production
-    sed -i.bak "s|https://your-app.vercel.app|$FRONTEND_URL|g" frontend/.env.production
+    sed -i.bak "s|https://document-system-production.up.railway.app|$BACKEND_URL|g" frontend/.env.production
+    sed -i.bak "s|https://document-system-theta.vercel.app|$FRONTEND_URL|g" frontend/.env.production
     rm -f frontend/.env.production.bak
 fi
 

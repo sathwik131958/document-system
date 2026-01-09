@@ -43,8 +43,8 @@ GENERATE_SOURCEMAP=false npm run build
 
 ```bash
 # Health check
-curl https://your-railway-app.up.railway.app/api/health
+curl https://document-system-production.up.railway.app/api/health
 
 # Readiness
-curl https://your-railway-app.up.railway.app/api/ready
+curl https://document-system-production.up.railway.app/api/ready
 ```

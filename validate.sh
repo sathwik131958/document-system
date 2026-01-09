@@ -1,8 +1,8 @@
 #!/bin/bash
 set -e
 
-BACKEND_URL=${1:-${BACKEND_URL:-"https://your-railway-app.up.railway.app"}}
-FRONTEND_URL=${2:-${FRONTEND_URL:-"https://your-app.vercel.app"}}
+BACKEND_URL=${1:-${BACKEND_URL:-"https://document-system-production.up.railway.app"}}
+FRONTEND_URL=${2:-${FRONTEND_URL:-"https://document-system-theta.vercel.app"}}
 
 echo "Validating Backend..."
 curl -sf "$BACKEND_URL/api/health" || exit 1
