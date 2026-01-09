@@ -5,4 +5,4 @@ nixPkgs = { jdk = "17", maven = "3.9" }
 cmds = ["mvn clean package -DskipTests -Dmaven.test.skip=true"]
 
 [start]
-cmd = "sh -c 'java -Dserver.port=$PORT -jar target/document-system-*.jar'"
+cmd = "sh -c 'JAR=$(find target -name \"document-system-*.jar\" -not -name \"*.original\" | head -1) && java -Dserver.port=$PORT -jar $JAR'"
